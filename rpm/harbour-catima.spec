@@ -61,6 +61,12 @@ for s in 86 108 128 172 256; do
         %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/harbour-catima.png
 done
 
+# rpmbuild's brp-strip needs GNU xargs, which the stock device does not have
+# (BusyBox xargs rejects "-d"). scripts/build-rpm.sh therefore skips the
+# post-install scripts; stripping here keeps the local package as small as the
+# one OBS produces.
+%{__strip} %{buildroot}%{_bindir}/%{name}
+
 %files
 %defattr(-,root,root,-)
 %license LICENSE

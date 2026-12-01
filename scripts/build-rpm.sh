@@ -39,7 +39,19 @@ git -C "$root" archive --format=tar --prefix="$name-$version/" HEAD \
 tar czf "$topdir/SOURCES/$name-$version.tar.gz" -C "$staging" "$name-$version"
 
 echo "==> $topdir/SOURCES/$name-$version.tar.gz"
-rpmbuild -ba --define "_topdir $topdir" "$spec"
+
+# rpmbuild runs its brp-* post-install helpers, and brp-strip calls
+# "xargs -d", which BusyBox (the stock Sailfish device) does not support. The
+# spec strips the binary itself, so skipping the helpers is safe. In the SDK or
+# on OBS the normal post-install scripts run.
+extra_defines=""
+if xargs --version 2>&1 | grep -qi busybox; then
+    extra_defines='--define __os_install_post %{nil}'
+    echo "==> BusyBox xargs detected, skipping rpm post-install scripts"
+fi
+
+# shellcheck disable=SC2086
+rpmbuild -ba --define "_topdir $topdir" $extra_defines "$spec"
 
 echo
 echo "RPM:"
