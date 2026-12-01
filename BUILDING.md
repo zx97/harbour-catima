@@ -97,6 +97,14 @@ With `[X-Sailjail] Permissions=Camera;Internet;UserDirs` in the desktop file,
 the camera, the logo download and the Documents/Downloads pickers are the only
 resources available beyond the application's own data directory.
 
+`tests/manual/sandbox.qml` checks that from the inside: it prints the data
+directory, the card count, the camera state, an export to `~/Downloads` and the
+import of the file it just wrote.
+
+```sh
+CATIMA_QML_PATH=$PWD/tests/manual/sandbox.qml sailjail /usr/bin/harbour-catima
+```
+
 ### Building on the device (no SDK)
 
 Stock Sailfish 5.2 ships QtQml and QtMultimedia development files but **not
