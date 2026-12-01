@@ -1,0 +1,10 @@
+*.o
+moc_*
+Makefile
+.qmake.stash
+harbour-catima
+*.rpm
+*.tar.bz2
+build/
+translations/*.qm
+*.tar.gz

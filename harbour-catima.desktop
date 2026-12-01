@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Catima
+Name[fr]=Catima
+Comment=Loyalty cards on your phone
+Comment[fr]=Cartes de fidélité sur votre téléphone
+Exec=harbour-catima
+Icon=harbour-catima
+Terminal=false
+Categories=Utility;
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+# Camera: barcode scanning. Internet: logo download and the bearer plugin.
+# UserDirs: import/export and picture pickers browse Documents and Downloads.
+Permissions=Camera;Internet;UserDirs;
+OrganizationName=org.catima.sailfish
+ApplicationName=catima
