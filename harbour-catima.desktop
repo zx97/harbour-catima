@@ -1,9 +1,12 @@
 [Desktop Entry]
 Type=Application
 Name=Catima
-Name[fr]=Catima
 Comment=Loyalty cards on your phone
+Comment[de]=Kunden- und Mitgliedskarten auf dem Telefon
 Comment[fr]=Cartes de fidélité sur votre téléphone
+Comment[it]=Carte fedeltà sul telefono
+Comment[es]=Tarjetas de fidelidad en el teléfono
+Comment[pl]=Karty lojalnościowe w telefonie
 Exec=harbour-catima
 Icon=harbour-catima
 Terminal=false
