@@ -6,6 +6,8 @@
  */
 #include "carddatabase.h"
 
+#include "paths.h"
+
 #include <QDateTime>
 #include <QDebug>
 #include <QDir>
@@ -120,13 +122,8 @@ bool CardDatabase::open(const QString &dataDir)
             m_dataDir = QString::fromLocal8Bit(override);
         } else {
             // Sailjail only grants write access to
-            // ~/.local/share/<organisation>/<application>; libsailfishapp takes
-            // both names from the desktop file.
-            m_dataDir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-            if (m_dataDir.isEmpty()) {
-                m_dataDir = QDir::homePath()
-                        + QStringLiteral("/.local/share/harbour-catima");
-            }
+            // ~/.local/share/org.catima.sailfish/catima, see src/paths.h.
+            m_dataDir = CatimaPaths::dataDir();
             migrateLegacyData(m_dataDir);
         }
     }
@@ -740,8 +737,9 @@ int CardDatabase::saveCard(const QVariantMap &map)
 // the copy is skipped silently and the wallet simply starts empty.
 void CardDatabase::migrateLegacyData(const QString &targetDir)
 {
-    const QString legacyDir = QDir::homePath()
-            + QStringLiteral("/.local/share/harbour-catima");
+    const QString legacyDir = QStandardPaths::writableLocation(
+                QStandardPaths::GenericDataLocation)
+            + QStringLiteral("/harbour-catima");
     if (QDir::cleanPath(legacyDir) == QDir::cleanPath(targetDir)) {
         return;
     }
@@ -758,7 +756,7 @@ void CardDatabase::migrateLegacyData(const QString &targetDir)
         return;
     }
 
-    if (!target.exists() && !QDir(m_dataDir).mkpath(QStringLiteral("."))) {
+    if (!target.exists() && !QDir(targetDir).mkpath(QStringLiteral("."))) {
         qWarning() << "cannot create" << targetDir;
         return;
     }

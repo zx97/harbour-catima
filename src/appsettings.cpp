@@ -6,6 +6,8 @@
  */
 #include "appsettings.h"
 
+#include "paths.h"
+
 #include <QDebug>
 #include <QDir>
 #include <QSettings>
@@ -39,10 +41,7 @@ AppSettings::AppSettings(QObject *parent)
 {
     // QSettings with the default arguments would use a path the Sailjail
     // sandbox does not grant, so the file is named explicitly.
-    QString directory = QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation);
-    if (directory.isEmpty()) {
-        directory = QDir::homePath() + QStringLiteral("/.config/harbour-catima");
-    }
+    const QString directory = CatimaPaths::configDir();
     QDir().mkpath(directory);
     m_settings.reset(new QSettings(directory + QStringLiteral("/catima.conf"),
                                    QSettings::IniFormat));

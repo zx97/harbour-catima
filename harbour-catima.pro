@@ -62,7 +62,8 @@ HEADERS += \
     src/barcoderenderer.h \
     src/barcodedecoder.h \
     src/appsettings.h \
-    src/imagefetcher.h
+    src/imagefetcher.h \
+    src/paths.h
 
 LIBS += -lQt5Quick -lcrypto -lz
 

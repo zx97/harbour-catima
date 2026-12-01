@@ -117,8 +117,10 @@ flowchart LR
 ```
 
 `libsailfishapp` takes the organisation and application names from the desktop
-file, so `QStandardPaths::AppDataLocation` and `AppConfigLocation` resolve to
-exactly those directories. Settings are written to an explicit file for the
+file; `main.cpp` sets the same two values explicitly so the paths cannot drift
+away from the `[X-Sailjail]` section. `QStandardPaths::AppDataLocation` and
+`AppConfigLocation` therefore resolve to exactly the directories the sandbox
+grants. Settings are written to an explicit file for the
 same reason: `QSettings()` with default arguments would target a path the
 sandbox does not grant.
 

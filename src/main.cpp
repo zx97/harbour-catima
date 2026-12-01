@@ -59,6 +59,12 @@ static void installAppTranslator(QGuiApplication &application)
 int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> application(SailfishApp::application(argc, argv));
+
+    // The sandbox paths are computed in src/paths.h. applicationName() is left
+    // alone on purpose: SailfishApp::pathTo() uses it to find the QML tree.
+    QCoreApplication::setOrganizationName(QStringLiteral("org.catima.sailfish"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0"));
+
     installAppTranslator(*application);
 
     CardDatabase database;
