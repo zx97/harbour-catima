@@ -81,9 +81,14 @@ On a Jolla Phone 2026 running Sailfish OS 5.2.0.22 (aarch64):
 - camera-frame filter tested with synthetic RGB32, BGRA32, YUV420P, NV12,
   NV21, YUYV and UYVY frames, plus an inverted image: **all pass**;
 - every page (list, card, edit, scan, groups, import/export, settings,
-  about) loads through the real page stack; the camera reports available.
-
-The camera still has to be pointed at a physical barcode by a human.
+  about) loads through the real page stack;
+- a barcode was scanned with the camera, turned into a card and the card
+  deleted, all inside the Sailjail sandbox;
+- under Sailjail, `tests/manual/sandbox.qml` reports the sandboxed data
+  directory, the 18 cards, three cameras, an export to `~/Downloads` and its
+  re-import: all pass;
+- a wallet created before the sandbox switch (18 cards, 4 groups, 3 logos) was
+  migrated to `~/.local/share/org.catima.sailfish/catima` without loss.
 
 ## Privacy
 

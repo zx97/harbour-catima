@@ -82,9 +82,11 @@ Verified on the development host (Fedora, Qt 6.11, zxing-cpp 2.3.0):
 # BARCODE TESTS PASSED
 ```
 
-The application was compiled and launched natively on a Jolla Phone 2026
-running Sailfish OS 5.2.0.22 (aarch64): the main page loads and the SQLite
-database is created under `~/.local/share/org.catima.sailfish/catima`.
+The application was compiled, packaged with `rpmbuild` and installed on a Jolla
+Phone 2026 running Sailfish OS 5.2.0.22 (aarch64). Under Sailjail it starts from
+the launcher, requests its three permissions once, scans a barcode with the
+camera, and keeps its database in `~/.local/share/org.catima.sailfish/catima`.
+The data of a pre-sandbox installation is migrated on first start.
 
 The sandbox is not active when the binary is started from a terminal or over
 SSH; use the Sailjail wrapper to reproduce what the launcher does:
