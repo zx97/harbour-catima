@@ -106,6 +106,11 @@ URLs, schema migration and barcode encoding/decoding:
 ./scripts/run-host-tests.sh
 ```
 
+## Publishing
+
+OpenRepos, Jolla Store and Chum checklists, with the store listing text ready
+to paste: [PUBLISHING.md](PUBLISHING.md).
+
 ## Licence
 
 GPL-3.0-or-later. Catima is a separate project by the CatimaLoyalty
